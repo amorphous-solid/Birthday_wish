@@ -1,0 +1,533 @@
+/* =====================================================
+   CINEMATIC 3D BIRTHDAY FLOWER SCENE
+   Responsive desktop, tablet and mobile
+===================================================== */
+
+.flower-scene {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+
+  overflow: hidden;
+
+  padding:
+    2rem 1.5rem 2.5rem;
+
+  background:
+    radial-gradient(ellipse at 50% 40%,
+      rgba(42, 25, 53, 0.9) 0%,
+      rgba(15, 10, 25, 0.96) 48%,
+      #040208 100%);
+}
+
+/* =====================================================
+   AMBIENT LIGHTING
+===================================================== */
+
+.flower-scene__ambient-glow {
+  position: absolute;
+
+  top: 45%;
+  left: 50%;
+
+  width: min(800px, 100vw);
+  height: min(800px, 100vw);
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle,
+      rgba(240, 182, 210, 0.2) 0%,
+      rgba(232, 207, 147, 0.1) 35%,
+      rgba(115, 73, 150, 0.08) 60%,
+      transparent 78%);
+
+  filter: blur(55px);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 2s ease;
+
+  z-index: 1;
+}
+
+.flower-scene__ambient-glow--active {
+  opacity: 1;
+}
+
+/* =====================================================
+   INTRO SCREEN
+===================================================== */
+
+.flower-scene__intro {
+  position: absolute;
+  inset: 0;
+
+  z-index: 15;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 2rem 1.5rem;
+}
+
+.flower-scene__eyebrow {
+  font-family: var(--font-serif);
+
+  font-size: clamp(1.25rem,
+      3.2vw,
+      2rem);
+
+  font-style: italic;
+
+  color: var(--rose);
+
+  max-width: 600px;
+
+  margin-bottom: 2.25rem;
+
+  line-height: 1.5;
+
+  text-shadow:
+    0 0 24px rgba(240, 182, 210, 0.3);
+}
+
+/* =====================================================
+   3D BOUQUET CANVAS
+===================================================== */
+
+.flower-scene__canvas-wrap {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 4;
+
+  overflow: hidden;
+
+  pointer-events: auto;
+}
+
+.flower-scene__canvas-wrap canvas {
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  outline: none;
+
+  touch-action: none;
+}
+
+/* =====================================================
+   DRAG INSTRUCTION
+===================================================== */
+
+.flower-scene__hint {
+  position: absolute;
+
+  top: 1.5rem;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 8;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: var(--font-sans);
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: rgba(248, 242, 250, 0.65);
+
+  white-space: nowrap;
+
+  pointer-events: none;
+
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.flower-scene__hint-icon {
+  color: #edb6d0;
+  font-size: 1rem;
+
+  animation: hintFloat 2s ease-in-out infinite;
+}
+
+@keyframes hintFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   FINAL BIRTHDAY MESSAGE
+===================================================== */
+
+.flower-scene__message-wrap {
+  position: relative;
+
+  z-index: 14;
+
+  width: min(100%, 760px);
+
+  margin-top: auto;
+
+  padding: 1.5rem 1.75rem 0.75rem;
+
+  text-align: center;
+
+  border-radius: 26px;
+
+  background:
+    linear-gradient(180deg,
+      rgba(9, 7, 17, 0.12),
+      rgba(9, 7, 17, 0.78));
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* =====================================================
+   BIRTHDAY MESSAGE
+===================================================== */
+
+.flower-scene__message {
+  font-family: var(--font-serif);
+
+  font-size: clamp(1rem,
+      2.3vw,
+      1.5rem);
+
+  font-style: italic;
+
+  line-height: 1.55;
+
+  color: var(--soft-white);
+
+  margin: 0 auto;
+
+  max-width: 650px;
+
+  text-shadow:
+    0 2px 22px rgba(9, 7, 17, 0.95);
+}
+
+/* =====================================================
+   HAPPY BIRTHDAY TITLE
+===================================================== */
+
+.flower-scene__final-title {
+  font-family: var(--font-serif);
+
+  font-size: clamp(2rem,
+      5vw,
+      3.5rem);
+
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  margin-top: 0.75rem;
+
+  background:
+    linear-gradient(135deg,
+      var(--rose),
+      #f5d5df,
+      var(--gold));
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  filter:
+    drop-shadow(0 0 22px rgba(240, 182, 210, 0.35));
+}
+
+.flower-scene__final-heart {
+  -webkit-text-fill-color: initial;
+
+  display: inline-block;
+
+  animation: heartBeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.18);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.12);
+  }
+}
+
+/* =====================================================
+   BUTTON CONTAINER
+===================================================== */
+
+.flower-scene__actions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 1rem;
+
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+
+  pointer-events: auto;
+}
+
+.flower-scene__actions .cta-button {
+  min-width: 190px;
+
+  justify-content: center;
+}
+
+/* Secondary button */
+
+.cta-button--secondary {
+  border-color: rgba(232, 207, 147, 0.4);
+
+  color: var(--gold);
+
+  padding: 0.9rem 1.85rem;
+}
+
+.cta-button--secondary:hover {
+  border-color: rgba(232, 207, 147, 0.8);
+
+  box-shadow:
+    0 0 26px rgba(232, 207, 147, 0.2);
+}
+
+/* =====================================================
+   WEBGL FALLBACK
+===================================================== */
+
+.flower-scene__fallback {
+  position: relative;
+
+  z-index: 6;
+
+  width: min(100%, 480px);
+
+  margin: auto;
+
+  text-align: center;
+
+  padding: 2rem;
+
+  color: rgba(248, 242, 250, 0.8);
+
+  font-family: var(--font-serif);
+  font-style: italic;
+
+  line-height: 1.7;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .flower-scene {
+    padding: 2rem 1.25rem;
+  }
+
+  .flower-scene__message-wrap {
+    width: min(90%, 700px);
+  }
+
+  .flower-scene__canvas-wrap {
+    inset: 0;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 640px) {
+  .flower-scene {
+    min-height: 100svh;
+
+    padding:
+      1rem 0.75rem 1.5rem;
+
+    justify-content: flex-end;
+  }
+
+  .flower-scene__ambient-glow {
+    width: 115vw;
+    height: 115vw;
+
+    filter: blur(40px);
+  }
+
+  .flower-scene__intro {
+    padding: 1.25rem;
+  }
+
+  .flower-scene__eyebrow {
+    font-size: clamp(1.2rem, 5vw, 1.65rem);
+
+    max-width: 95%;
+
+    margin-bottom: 1.75rem;
+  }
+
+  .flower-scene__canvas-wrap {
+    inset: 0;
+  }
+
+  .flower-scene__hint {
+    top: 1rem;
+
+    font-size: 0.58rem;
+
+    letter-spacing: 0.09em;
+  }
+
+  .flower-scene__message-wrap {
+    width: 100%;
+
+    padding:
+      1rem 0.75rem 0.5rem;
+
+    border-radius: 20px;
+
+    background:
+      linear-gradient(180deg,
+        rgba(9, 7, 17, 0.08),
+        rgba(9, 7, 17, 0.84));
+  }
+
+  .flower-scene__message {
+    font-size: clamp(0.95rem, 4vw, 1.15rem);
+
+    line-height: 1.5;
+  }
+
+  .flower-scene__final-title {
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+
+    margin-top: 0.6rem;
+  }
+
+  .flower-scene__actions {
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 0.75rem;
+
+    margin-top: 1.15rem;
+  }
+
+  .flower-scene__actions .cta-button {
+    width: 100%;
+
+    max-width: 290px;
+
+    min-height: 48px;
+
+    justify-content: center;
+  }
+}
+
+/* =====================================================
+   SHORT LAPTOP SCREENS
+===================================================== */
+
+@media (max-height: 700px) and (min-width: 641px) {
+  .flower-scene {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .flower-scene__message-wrap {
+    padding-top: 0.8rem;
+  }
+
+  .flower-scene__message {
+    font-size: 1.05rem;
+  }
+
+  .flower-scene__final-title {
+    font-size: 2.3rem;
+    margin-top: 0.35rem;
+  }
+
+  .flower-scene__actions {
+    margin-top: 0.8rem;
+  }
+
+  .flower-scene__hint {
+    top: 0.8rem;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .flower-scene__hint-icon,
+  .flower-scene__final-heart {
+    animation: none;
+  }
+
+  .flower-scene__ambient-glow {
+    transition: none;
+  }
+}

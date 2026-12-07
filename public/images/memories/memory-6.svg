@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%">
+  <defs>
+    <linearGradient id="nightSpark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090711" />
+      <stop offset="40%" stop-color="#190e29" />
+      <stop offset="70%" stop-color="#2c1437" />
+      <stop offset="100%" stop-color="#180b22" />
+    </linearGradient>
+    <radialGradient id="sparklerCenter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="1" />
+      <stop offset="35%" stop-color="#FFEAA8" stop-opacity="0.8" />
+      <stop offset="70%" stop-color="#E8CF93" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#E8CF93" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#nightSpark)" />
+
+  <!-- Ambient bokeh glows -->
+  <circle cx="200" cy="350" r="80" fill="#F0B6D2" opacity="0.08" />
+  <circle cx="620" cy="450" r="110" fill="#E8CF93" opacity="0.06" />
+
+  <!-- The Sparkler center (glowing orb) -->
+  <circle cx="400" cy="460" r="140" fill="url(#sparklerCenter)" />
+
+  <!-- Radiating Sparkler Sparks -->
+  <g stroke-linecap="round">
+    <!-- Bright inner bursts -->
+    <line x1="400" y1="460" x2="400" y2="340" stroke="#FFF" stroke-width="2.5" />
+    <line x1="400" y1="460" x2="490" y2="380" stroke="#FFF" stroke-width="2.5" />
+    <line x1="400" y1="460" x2="520" y2="460" stroke="#FFF" stroke-width="2" />
+    <line x1="400" y1="460" x2="480" y2="530" stroke="#FFF" stroke-width="2.5" />
+    <line x1="400" y1="460" x2="400" y2="580" stroke="#FFF" stroke-width="2" />
+    <line x1="400" y1="460" x2="320" y2="530" stroke="#FFF" stroke-width="2.5" />
+    <line x1="400" y1="460" x2="280" y2="460" stroke="#FFF" stroke-width="2" />
+    <line x1="400" y1="460" x2="310" y2="380" stroke="#FFF" stroke-width="2.5" />
+
+    <!-- Golden outer sparks -->
+    <line x1="400" y1="460" x2="450" y2="270" stroke="#E8CF93" stroke-width="1.8" stroke-dasharray="4,6" />
+    <line x1="400" y1="460" x2="580" y2="340" stroke="#E8CF93" stroke-width="1.8" stroke-dasharray="3,5" />
+    <line x1="400" y1="460" x2="630" y2="470" stroke="#E8CF93" stroke-width="1.8" stroke-dasharray="4,7" />
+    <line x1="400" y1="460" x2="560" y2="590" stroke="#E8CF93" stroke-width="1.8" stroke-dasharray="3,6" />
+    <line x1="400" y1="460" x2="420" y2="670" stroke="#E8CF93" stroke-width="1.8" stroke-dasharray="4,5" />
+    <line x1="400" y1="460" x2="270" y2="600" stroke="#E8CF93" stroke-width="1.8" stroke-dasharray="3,6" />
+    <line x1="400" y1="460" x2="180" y2="450" stroke="#E8CF93" stroke-width="1.8" stroke-dasharray="4,6" />
+    <line x1="400" y1="460" x2="240" y2="320" stroke="#E8CF93" stroke-width="1.8" stroke-dasharray="3,5" />
+
+    <!-- Rose tint sparks -->
+    <line x1="400" y1="460" x2="360" y2="290" stroke="#F0B6D2" stroke-width="1.5" stroke-dasharray="2,4" />
+    <line x1="400" y1="460" x2="530" y2="300" stroke="#F0B6D2" stroke-width="1.5" stroke-dasharray="2,4" />
+    <line x1="400" y1="460" x2="610" y2="410" stroke="#F0B6D2" stroke-width="1.5" stroke-dasharray="2,4" />
+    <line x1="400" y1="460" x2="220" y2="520" stroke="#F0B6D2" stroke-width="1.5" stroke-dasharray="2,4" />
+  </g>
+
+  <!-- Sparkler Wire held by hand -->
+  <line x1="400" y1="460" x2="385" y2="760" stroke="#aaa" stroke-width="3" stroke-linecap="round" />
+  
+  <!-- Silhouette Hand holding the wire -->
+  <g fill="#100718">
+    <ellipse cx="380" cy="780" rx="36" ry="24" />
+    <path d="M360 780 C360 840 370 900 375 960 L415 960 C410 900 405 840 405 780 Z" />
+  </g>
+
+  <text x="400" y="940" font-family="'Playfair Display', serif" font-size="24" fill="#E8CF93" text-anchor="middle" letter-spacing="4" opacity="0.85">SPARKS &amp; LAUGHTER</text>
+</svg>

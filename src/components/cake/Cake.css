@@ -1,0 +1,221 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   INTERACTIVE CAKE SCENE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.cake-scene {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center bottom, var(--deep-violet), var(--midnight) 70%);
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.cake-scene__wish-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+  color: var(--rose);
+  text-align: center;
+  margin-bottom: 3rem;
+  opacity: 0;
+  position: relative;
+  z-index: 10;
+  letter-spacing: 0.02em;
+}
+
+.cake-scene__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cake-scene__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 250px;
+  height: 150px;
+  background: radial-gradient(ellipse, rgba(255, 200, 100, 0.12), transparent);
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 0;
+}
+
+.cake-scene__glow--dimmed {
+  opacity: 0.15;
+}
+
+.cake {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.cake__candles {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: -3px;
+  position: relative;
+  z-index: 2;
+}
+
+.cake__tier {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  box-shadow: inset 0 -6px 12px rgba(9, 7, 17, 0.12);
+}
+
+.cake__tier--bottom {
+  width: 180px;
+  height: 60px;
+  background: linear-gradient(to right, #e8a0b8, #d4869e);
+  border-radius: 8px 8px 2px 2px;
+}
+
+.cake__tier--middle {
+  width: 140px;
+  height: 50px;
+  background: linear-gradient(to right, #f0b6d2, #e8a0c0);
+  border-radius: 8px 8px 2px 2px;
+}
+
+.cake__tier--top {
+  width: 100px;
+  height: 40px;
+  background: linear-gradient(to right, #f5c8de, #f0b6d2);
+  border-radius: 8px 8px 2px 2px;
+}
+
+.cake__frosting {
+  position: absolute;
+  top: -6px;
+  left: -3px;
+  right: -3px;
+  height: 14px;
+  background: white;
+  border-radius: 0 0 8px 8px;
+  opacity: 0.9;
+  box-shadow: 0 2px 6px rgba(48, 32, 68, 0.12);
+}
+
+.cake__plate {
+  width: 220px;
+  height: 12px;
+  background: linear-gradient(to bottom, #e0d8d0, #c8c0b8);
+  border-radius: 50%;
+  margin-top: -2px;
+  box-shadow: 0 6px 20px rgba(9, 7, 17, 0.6);
+}
+
+.candle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.candle__body {
+  width: 5px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--gold), #d4aa60);
+  box-shadow: inset -1px 0 2px rgba(48, 32, 68, 0.25);
+}
+
+.candle__flame {
+  width: 8px;
+  height: 12px;
+  background: radial-gradient(ellipse at center bottom, #fff 0%, #ffd700 40%, #ff6b35 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: flame 0.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 4px rgba(255, 200, 50, 0.8));
+  margin-bottom: 2px;
+  transition: all 0.4s ease;
+  transform-origin: center bottom;
+}
+
+.candle__flame--out {
+  opacity: 0;
+  transform: scale(0);
+  animation: none;
+}
+
+.candle__smoke {
+  position: absolute;
+  top: 4px;
+  width: 3px;
+  height: 3px;
+  background: rgba(180, 180, 180, 0.5);
+  border-radius: 50%;
+  animation: heart-float 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+.cake-scene__cta {
+  margin-top: 2.5rem;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cake-scene__cta .cta-button svg {
+  position: relative;
+  z-index: 1;
+}
+
+.cake-scene__revealed-wish {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--gold);
+  text-align: center;
+  margin-top: 1.5rem;
+  position: relative;
+  z-index: 10;
+  text-shadow: 0 0 24px rgba(232, 207, 147, 0.35);
+}
+
+.fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+@media (max-width: 640px) {
+  .cake-scene {
+    padding: 1.5rem;
+  }
+
+  .cake-scene__wish-text {
+    margin-bottom: 2rem;
+  }
+
+  .cake {
+    transform: scale(0.82);
+    transform-origin: center center;
+  }
+
+  .cake-scene__glow {
+    width: 200px;
+    height: 120px;
+  }
+
+  .cake-scene__cta {
+    margin-top: 1.5rem;
+  }
+}

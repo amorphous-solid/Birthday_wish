@@ -1,0 +1,128 @@
+.birthday-scene {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, var(--midnight), var(--deep-violet));
+  position: relative;
+  overflow: hidden;
+}
+
+.birthday-scene__heading {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 2rem;
+}
+
+.birthday-scene__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 5vw, 3.5rem);
+  color: var(--soft-white);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+}
+
+.birthday-scene__title span {
+  display: inline-block;
+  opacity: 0;
+}
+
+.birthday-scene__name {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 700;
+  color: var(--rose);
+  display: block;
+  margin-top: 0.5rem;
+  line-height: 1.15;
+}
+
+.birthday-scene__name span {
+  display: inline-block;
+  opacity: 0;
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.birthday-scene__subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  color: rgba(248, 242, 250, 0.5);
+  margin-top: 1.5rem;
+  letter-spacing: 0.1em;
+  font-weight: 300;
+  opacity: 0;
+}
+
+.birthday-scene__cta {
+  margin-top: 3rem;
+  opacity: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.birthday-scene__balloon {
+  position: absolute;
+  width: 35px;
+  height: 44px;
+  border-radius: 50%;
+  animation: balloon-float 4s ease-in-out infinite;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.2),
+              inset 4px 6px 10px rgba(255, 255, 255, 0.25),
+              0 0 20px rgba(240, 182, 210, 0.12);
+}
+
+.birthday-scene__balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  width: 1px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(-50%);
+}
+
+.birthday-scene__sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: sparkle 2s ease-in-out infinite;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.birthday-scene__confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@media (max-width: 768px) {
+  .birthday-scene__balloon {
+    width: 24px;
+    height: 30px;
+  }
+
+  .birthday-scene__balloon::after {
+    bottom: -36px;
+    height: 36px;
+  }
+}

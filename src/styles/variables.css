@@ -1,0 +1,45 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DESIGN TOKENS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+:root {
+  /* Color palette */
+  --midnight:    #090711;
+  --deep-violet: #171025;
+  --plum:        #302044;
+  --rose:        #F0B6D2;
+  --gold:        #E8CF93;
+  --soft-white:  #F8F2FA;
+
+  /* Derived */
+  --rose-glow:   rgba(240, 182, 210, 0.15);
+  --gold-glow:   rgba(232, 207, 147, 0.2);
+  --violet-glow: rgba(48, 32, 68, 0.6);
+
+  /* Typography */
+  --font-serif:  'Playfair Display', 'Georgia', serif;
+  --font-sans:   'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 8rem;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
+
+  /* Z-index scale */
+  --z-bg: 0;
+  --z-particles: 1;
+  --z-content: 10;
+  --z-overlay: 50;
+  --z-modal: 100;
+  --z-cursor: 200;
+  --z-music: 150;
+}
